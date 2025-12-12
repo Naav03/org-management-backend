@@ -1,0 +1,12 @@
+version: "3"
+services:
+  mongo:
+    image: mongo:6
+    ports: ["27017:27017"]
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      MASTER_DB: master_db
+      JWT_SECRET: secret
